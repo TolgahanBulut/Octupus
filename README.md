@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐙 Octopus Frontend Case Study
 
-## Getting Started
+Bu proje, bir frontend developer case çalışması kapsamında geliştirilmiş mini bir e-ticaret uygulamasıdır.
 
-First, run the development server:
+Uygulama 3 ana sayfadan oluşmaktadır:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 🔐 Login
+- 🛍️ Ürün Listesi
+- 📄 Ürün Detay
+
+Proje **Next.js 14 (App Router)**, **TypeScript** ve **Tailwind CSS** kullanılarak geliştirilmiştir.
+
+---
+
+## 🚀 Canlı Demo
+
+🔗 https://octopus-tolgahan.vercel.app/
+
+---
+
+## 📸 Ekran Görüntüleri
+
+| Login | Ürün Listesi | Ürün Detay |
+|-------|-------------|------------|
+| ![Login](public/screenshots/LoginPage.png) | ![Products](public/screenshots/ProductsPage.png) | ![Detail](public/screenshots/ProductsDetailsPage.png) |
+
+---
+
+## 📋 Özellikler
+
+- 🔐 DummyJSON API ile kullanıcı girişi
+- 🛡️ Middleware tabanlı route koruması
+- 💾 "Beni Hatırla" seçeneğine göre localStorage / sessionStorage yönetimi
+- 🛍️ Sayfa başına 9 ürün listeleme + pagination
+- 🔍 400ms debounce ile gerçek zamanlı arama
+- 📂 Çoklu kategori filtreleme (client-side)
+- 🛒 Sepete ekleme + toast bildirimi
+- 🖼️ Ürün detay sayfasında görsel galerisi
+- 🎨 Renk ve özellik seçimi (UI odaklı)
+- 💬 Yorum listeleme
+- 📱 Responsive tasarım (mobil uyumlu)
+
+---
+
+## 🏗️ Teknik Kararlar
+
+- Global state yönetimi için **React Context API** tercih edildi (harici state kütüphanesi kullanılmadı).
+- DummyJSON çoklu kategori filtrelemeyi desteklemediği için tüm ürünler tek seferde çekilip client-side filtreleme uygulandı.
+- Arama için harici bir kütüphane yerine custom debounce implementasyonu yazıldı.
+- Route güvenliği için client-side guard yerine **Next.js Middleware** kullanıldı.
+- API çağrıları merkezi bir `fetch` wrapper üzerinden yönetildi.
+- UI bileşenleri yeniden kullanılabilir ve modüler şekilde tasarlandı.
+
+---
+
+## 🧱 Kullanılan Teknolojiler
+
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- React Context API
+- DummyJSON API
+
+---
+
+## 📁 Proje Yapısı
+
+```
+src/
+├── app/
+├── components/
+├── context/
+├── hooks/
+├── lib/
+├── types/
+└── middleware.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🌐 API Kullanımı
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Endpoint | Açıklama |
+|----------|----------|
+| POST /auth/login | Kullanıcı girişi |
+| GET /products?limit=200 | Ürünleri çekme |
+| GET /products/search | Arama |
+| GET /products/:id | Ürün detay |
+| GET /products/categories | Kategori listesi |
+| GET /comments/post/:id | Yorumlar |
+| POST /carts/add | Sepete ekleme |
 
-## Learn More
+> Not: API ürün bazlı yorum sağlamadığı için post endpoint’i kullanılmıştır.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Kurulum
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+git clone https://github.com/TolgahanBulut/Octopus.git
+cd Octopus
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+Production build:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🔑 Demo Giriş Bilgileri
+
+Kullanıcı adı: **emilys**  
+Şifre: **emilyspass**
+
+---
+
+
+## 📌 Not
+
+Tasarım 1440px desktop baz alınarak geliştirilmiştir.  
+Mobil uyumluluk bonus olarak eklenmiştir.
